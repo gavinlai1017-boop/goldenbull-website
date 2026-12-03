@@ -1,3 +1,5 @@
+import MyfxbookWidget from '../MyfxbookWidget';
+
 export default function PerformanceSection() {
   return (
     <section id="performance" className="py-20 relative">
@@ -13,8 +15,7 @@ export default function PerformanceSection() {
           </p>
         </div>
 
-        {/* Myfxbook Widget Placeholder */}
-        <div className="glass rounded-2xl p-8 mb-12">
+        <div className="glass rounded-2xl p-4 sm:p-8 mb-12">
           <div className="text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#D4AF37]/20 mb-4">
               <svg className="w-8 h-8 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -23,23 +24,14 @@ export default function PerformanceSection() {
             </div>
             <h3 className="text-xl font-semibold text-white mb-2">Myfxbook 驗證數據</h3>
             <p className="text-gray-400 mb-6">
-              GoldenBull XAUUSD 訊號即時績效數據
+              由 Myfxbook 提供的 GoldenBull XAUUSD 績效圖表
             </p>
 
-            {/* Myfxbook Widget Embed - Replace with actual widget code */}
-            <div className="bg-[#1A1A2E] rounded-xl p-6 border border-gray-700">
-              <p className="text-gray-500 text-sm mb-4">
-                Myfxbook Widget 整合區域
-              </p>
-              <a
-                href="https://www.myfxbook.com/members/GoldenBull_net/goldenbull-net/11928842"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 text-[#D4AF37] hover:text-[#FFD700] transition-colors"
-              >
-                <span>前往 Myfxbook 查看完整數據 →</span>
-              </a>
-            </div>
+            <MyfxbookWidget
+              alt="Myfxbook 提供的 GoldenBull XAUUSD 收益率與淨值圖表"
+              unavailable="圖表暫時無法載入，仍可透過下方連結前往 Myfxbook。"
+              linkLabel="前往 Myfxbook 查看完整數據 →"
+            />
           </div>
         </div>
 

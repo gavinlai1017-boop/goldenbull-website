@@ -1,3 +1,5 @@
+import MyfxbookWidget from './MyfxbookWidget';
+
 export default function PerformanceSection() {
   return (
     <section id="performance" className="py-20 relative">
@@ -13,8 +15,7 @@ export default function PerformanceSection() {
           </p>
         </div>
 
-        {/* Myfxbook Widget Placeholder */}
-        <div className="glass rounded-2xl p-8 mb-12">
+        <div className="glass rounded-2xl p-4 sm:p-8 mb-12">
           <div className="text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#D4AF37]/20 mb-4">
               <svg className="w-8 h-8 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -23,24 +24,14 @@ export default function PerformanceSection() {
             </div>
             <h3 className="text-xl font-semibold text-white mb-2">Myfxbook Verified Stats</h3>
             <p className="text-gray-400 mb-6">
-              Real-time performance data from our GoldenBull XAUUSD signal
+              GoldenBull XAUUSD performance chart provided by Myfxbook
             </p>
 
-            {/* Myfxbook Widget Embed - Replace with actual widget code */}
-            <div className="bg-[#1A1A2E] rounded-xl p-6 border border-gray-700">
-              <p className="text-gray-500 text-sm mb-4">
-                {/* Myfxbook widget will be embedded here */}
-                Myfxbook Widget Integration
-              </p>
-              <a
-                href="https://www.myfxbook.com/members/GoldenBull_net/goldenbull-net/11928842"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 text-[#D4AF37] hover:text-[#FFD700] transition-colors"
-              >
-                <span>View Full Stats on Myfxbook →</span>
-              </a>
-            </div>
+            <MyfxbookWidget
+              alt="GoldenBull XAUUSD gain and equity chart from Myfxbook"
+              unavailable="The chart could not be loaded. You can still open the Myfxbook profile below."
+              linkLabel="View Full Stats on Myfxbook →"
+            />
           </div>
         </div>
 
