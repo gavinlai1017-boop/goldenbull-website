@@ -31,7 +31,7 @@ export default function MyfxbookWidget({ alt, unavailable, linkLabel }: {
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
-          className="mx-auto mb-4 h-auto max-w-full rounded-md"
+          className="mx-auto mb-4 h-auto w-full max-w-[540px] rounded-md"
         />
       )}
       <a
