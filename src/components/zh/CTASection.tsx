@@ -12,7 +12,7 @@ export default function CTASection() {
           準備好開始<span className="text-gradient-gold">跟單交易</span>了嗎？
         </h2>
         <p className="text-gray-300 max-w-2xl mx-auto mb-8">
-          加入我們的交易者社群，立即開始複製經過驗證的 XAUUSD 訊號。
+          加入我們的交易者社群，立即開始複製 XAUUSD 訊號。
           無需經驗。
         </p>
 
@@ -45,7 +45,7 @@ export default function CTASection() {
             <svg className="w-5 h-5 text-[#D4AF37]" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
             </svg>
-            <span>Myfxbook 驗證</span>
+            <span>Myfxbook 紀錄</span>
           </div>
           <div className="flex items-center space-x-2">
             <svg className="w-5 h-5 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">

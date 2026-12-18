@@ -26,7 +26,7 @@ export default function HeroSection() {
 
         {/* Subheadline */}
         <p className="text-xl text-gray-300 max-w-2xl mx-auto mb-8">
-          績效經過驗證，結果公開透明。
+          交易紀錄可於 Myfxbook 查閱。
           <br />
           立即在 Pepperstone 開始複製 GoldenBull 訊號。
         </p>
@@ -39,7 +39,7 @@ export default function HeroSection() {
           </div>
           <div className="glass rounded-xl px-6 py-4 hover-lift">
             <div className="text-3xl font-bold text-gradient-gold">Myfxbook</div>
-            <div className="text-gray-400 text-sm">第三方驗證</div>
+            <div className="text-gray-400 text-sm">第三方紀錄</div>
           </div>
           <div className="glass rounded-xl px-6 py-4 hover-lift">
             <div className="text-3xl font-bold text-gradient-gold">Pepperstone</div>

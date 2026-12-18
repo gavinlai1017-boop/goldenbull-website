@@ -7,10 +7,10 @@ export default function PerformanceSection() {
         {/* Header */}
         <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Verified <span className="text-gradient-gold">Performance</span>
+            Trading <span className="text-gradient-gold">Performance</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
-            All results are independently verified by Myfxbook for complete transparency.
+            Check the latest update and verification status on Myfxbook. Past performance does not guarantee future results.
             Past performance does not guarantee future results.
           </p>
         </div>
@@ -22,7 +22,7 @@ export default function PerformanceSection() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
               </svg>
             </div>
-            <h3 className="text-xl font-semibold text-white mb-2">Myfxbook Verified Stats</h3>
+            <h3 className="text-xl font-semibold text-white mb-2">Myfxbook account statistics</h3>
             <p className="text-gray-400 mb-6">
               GoldenBull XAUUSD performance chart provided by Myfxbook
             </p>
@@ -50,7 +50,7 @@ export default function PerformanceSection() {
             <div className="text-gray-400 text-sm">Market Hours</div>
           </div>
           <div className="glass rounded-xl p-6 text-center hover-lift">
-            <div className="text-2xl font-bold text-gradient-gold mb-1">Verified</div>
+            <div className="text-2xl font-bold text-gradient-gold mb-1">History</div>
             <div className="text-gray-400 text-sm">By Myfxbook</div>
           </div>
         </div>

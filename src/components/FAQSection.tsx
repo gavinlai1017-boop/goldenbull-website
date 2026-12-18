@@ -1,45 +1,41 @@
-"use client";
-
-import { useState } from "react";
+import Answers from "@/components/Answers";
 
 const faqs = [
   {
-    question: "What is copy trading?",
-    answer: "Copy trading allows you to automatically copy the trades of experienced traders. When we open or close a trade, your account does the same proportionally, without you having to monitor the markets 24/7."
+    "question": "What does GoldenBull offer?",
+    "answer": "GoldenBull publishes XAUUSD (gold versus US dollar) trading signals for copy trading. A linked account can mirror trades, but execution prices and returns can differ. Leveraged CFDs can cause substantial losses."
   },
   {
-    question: "How do I start copying GoldenBull signals?",
-    answer: "First, join our Telegram channel to stay updated. Then, create an account with Pepperstone (our partner broker) and register through our Telegram bot. The bot will guide you through connecting your account and setting up copy trading."
+    "question": "How do I get started?",
+    "answer": "GoldenBull lists its Telegram channel, registration bot and Pepperstone account setup in the steps above. Check local availability, fees and copying permissions before connecting an account."
   },
   {
-    question: "What is XAUUSD?",
-    answer: "XAUUSD is the trading pair for Gold (XAU) against the US Dollar (USD). It's one of the most traded commodities in the world, offering high liquidity and volatility for trading opportunities."
+    "question": "What is XAUUSD?",
+    "answer": "XAUUSD quotes gold in US dollars per troy ounce. Trading a gold CFD gives exposure to price changes without taking delivery of physical gold."
   },
   {
-    question: "Why Pepperstone?",
-    answer: "Pepperstone is a regulated, trusted CFD broker with competitive spreads and fast execution. They offer copy trading functionality that integrates seamlessly with our signals."
+    "question": "Why might my returns differ?",
+    "answer": "Spreads, commissions, overnight financing, slippage and position sizing can change the result of a copied trade."
   },
   {
-    question: "How much capital do I need?",
-    answer: "The minimum capital depends on Pepperstone's requirements and your risk tolerance. We recommend starting with an amount you can afford to lose while still allowing for proper risk management."
+    "question": "Is there a minimum deposit?",
+    "answer": "Check the current requirements for your broker, account type and copy service. A minimum deposit does not establish how much loss you can bear."
   },
   {
-    question: "What are the risks?",
-    answer: "Trading CFDs involves significant risk of loss. Past performance is not indicative of future results. You should only trade with capital you can afford to lose. Please read our risk disclaimer carefully before starting."
+    "question": "What does a 20% drawdown mean?",
+    "answer": "If equity falls from a peak of $1,000 to $800 without deposits or withdrawals, the drawdown is 20%. This example is illustrative, not a GoldenBull result or a limit on future losses."
   },
   {
-    question: "How do I verify your performance?",
-    answer: "All our trading results are independently verified by Myfxbook, a third-party analytics platform. You can view our complete trading history, statistics, and performance metrics there."
+    "question": "Where can I check GoldenBull’s trading history?",
+    "answer": "Open the GoldenBull Myfxbook profile below. Check the last update, account type, visible history and verification indicators. A chart alone cannot confirm a complete record or guarantee returns."
   },
   {
-    question: "Can I stop copying at any time?",
-    answer: "Yes, you have full control over your account. You can stop copying our signals at any time through Pepperstone's platform or by using our Telegram bot commands."
+    "question": "Does stopping copying close open trades?",
+    "answer": "Do not assume that pausing new trades closes existing positions. Check the platform’s stop options and review open positions directly in your account."
   }
 ];
 
 export default function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
   return (
     <section id="faq" className="py-20 bg-[#16213E]/30">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -54,37 +50,7 @@ export default function FAQSection() {
           </p>
         </div>
 
-        {/* FAQ Accordion */}
-        <div className="space-y-4">
-          {faqs.map((faq, index) => (
-            <div
-              key={index}
-              className="glass rounded-xl overflow-hidden"
-            >
-              <button
-                onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full px-6 py-4 flex items-center justify-between text-left"
-              >
-                <span className="text-white font-medium">{faq.question}</span>
-                <svg
-                  className={`w-5 h-5 text-[#D4AF37] transition-transform ${
-                    openIndex === index ? "rotate-180" : ""
-                  }`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              {openIndex === index && (
-                <div className="px-6 pb-4">
-                  <p className="text-gray-400 text-sm">{faq.answer}</p>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
+        <Answers zh={false} faqs={faqs} />
 
         {/* CTA */}
         <div className="mt-12 text-center">
