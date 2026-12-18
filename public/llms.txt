@@ -11,6 +11,11 @@
 - [How to evaluate XAUUSD copy trading](https://www.goldenbullnet.com/guides/evaluate-gold-copy-trading): checklist for track records, drawdown, costs and risk.
 - [如何評估黃金跟單交易](https://www.goldenbullnet.com/zh/guides/evaluate-gold-copy-trading): 同一主題的繁體中文指南。
 
+- [About GoldenBull](https://www.goldenbullnet.com/about)
+- [Reading the Myfxbook record](https://www.goldenbullnet.com/performance)
+- [關於 GoldenBull](https://www.goldenbullnet.com/zh/about)
+- [Myfxbook 績效解讀](https://www.goldenbullnet.com/zh/performance)
+
 ## External source
 - [GoldenBull's linked Myfxbook profile](https://www.myfxbook.com/members/GoldenBull_net/goldenbull-net/11928842): consult the third-party page directly for available account history and its verification status; the website does not reproduce live results.
 

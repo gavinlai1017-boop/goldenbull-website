@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-export default function Footer() {
+export default function Footer({zh}: {zh: boolean}) {
+  const home = zh ? "/zh" : "/";
   return (
     <footer className="border-t border-white/10 bg-[#1A1A2E]/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -48,18 +49,20 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2 text-sm">
+              <li><Link href={zh ? '/zh/about' : '/about'}>{zh ? '關於 GoldenBull' : 'About GoldenBull'}</Link></li>
+              <li><Link href={zh ? '/zh/performance' : '/performance'}>{zh ? '查閱交易紀錄' : 'Read the trading record'}</Link></li>
               <li>
-                <Link href="#performance" className="text-gray-400 hover:text-[#D4AF37] transition-colors">
+                <Link href={home + "#performance"} className="text-gray-400 hover:text-[#D4AF37] transition-colors">
                   Performance
                 </Link>
               </li>
               <li>
-                <Link href="#how-it-works" className="text-gray-400 hover:text-[#D4AF37] transition-colors">
+                <Link href={home + "#how-it-works"} className="text-gray-400 hover:text-[#D4AF37] transition-colors">
                   How It Works
                 </Link>
               </li>
               <li>
-                <Link href="#faq" className="text-gray-400 hover:text-[#D4AF37] transition-colors">
+                <Link href={home + "#faq"} className="text-gray-400 hover:text-[#D4AF37] transition-colors">
                   FAQ
                 </Link>
               </li>

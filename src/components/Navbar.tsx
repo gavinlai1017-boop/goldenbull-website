@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 
-export default function Navbar() {
+export default function Navbar({zh}: {zh: boolean}) {
+  const home = zh ? "/zh" : "/";
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
@@ -11,7 +12,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3">
+          <Link href={home} className="flex items-center space-x-3">
             <div className="w-10 h-10 rounded-lg overflow-hidden">
               <div className="w-full h-full bg-gradient-to-br from-[#D4AF37] to-[#FFD700] flex items-center justify-center">
                 <span className="text-[#1A1A2E] font-bold text-xl" style={{transform: 'translateY(-2px)'}}>🐂</span>
@@ -22,13 +23,13 @@ export default function Navbar() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <Link href="#performance" className="text-gray-300 hover:text-[#D4AF37] transition-colors">
+            <Link href={home + "#performance"} className="text-gray-300 hover:text-[#D4AF37] transition-colors">
               Performance
             </Link>
-            <Link href="#how-it-works" className="text-gray-300 hover:text-[#D4AF37] transition-colors">
+            <Link href={home + "#how-it-works"} className="text-gray-300 hover:text-[#D4AF37] transition-colors">
               How It Works
             </Link>
-            <Link href="#faq" className="text-gray-300 hover:text-[#D4AF37] transition-colors">
+            <Link href={home + "#faq"} className="text-gray-300 hover:text-[#D4AF37] transition-colors">
               FAQ
             </Link>
             <a
@@ -60,13 +61,13 @@ export default function Navbar() {
         {isMenuOpen && (
           <div className="md:hidden py-4 border-t border-white/10">
             <div className="flex flex-col space-y-4">
-              <Link href="#performance" className="text-gray-300 hover:text-[#D4AF37]">
+              <Link href={home + "#performance"} className="text-gray-300 hover:text-[#D4AF37]">
                 Performance
               </Link>
-              <Link href="#how-it-works" className="text-gray-300 hover:text-[#D4AF37]">
+              <Link href={home + "#how-it-works"} className="text-gray-300 hover:text-[#D4AF37]">
                 How It Works
               </Link>
-              <Link href="#faq" className="text-gray-300 hover:text-[#D4AF37]">
+              <Link href={home + "#faq"} className="text-gray-300 hover:text-[#D4AF37]">
                 FAQ
               </Link>
               <a

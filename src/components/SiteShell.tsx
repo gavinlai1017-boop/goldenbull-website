@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "@/app/globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -37,9 +37,9 @@ const website = {
   publisher: { "@id": `${SITE_URL}/#organization` },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function SiteShell({ children, lang }: Readonly<{ lang: string; children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-1TY77HHW76" />
         <script dangerouslySetInnerHTML={{ __html: `
@@ -52,9 +52,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, "\\u003c") }} />
       </head>
       <body className="antialiased min-h-screen flex flex-col">
-        <Navbar />
+        <Navbar zh={lang === "zh-Hant"} />
         <main className="flex-grow">{children}</main>
-        <Footer />
+        <Footer zh={lang === "zh-Hant"} />
       </body>
     </html>
   );
