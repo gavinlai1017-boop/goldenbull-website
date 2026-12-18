@@ -38,6 +38,10 @@ export function Academy({lang,slug}:{lang:Lang;slug?:string}){
  <h1 className="text-3xl sm:text-4xl font-bold leading-snug mt-3 mb-5 text-white">{title}</h1>
  <p className="border-l-2 border-[#D4AF37] pl-4 text-lg leading-8 mb-5">{description}</p>
  <p className="text-sm text-gray-400 mb-8">{warning}</p>
+ <nav className="mb-8 flex flex-wrap gap-x-6 gap-y-3"><a className={gold} href={prefix+"/tools"}>{zh?"風險計算器":"Risk calculators"}</a>
+<a className={gold} href={prefix+"/research"}>{zh?"黃金研究室":"Research lab"}</a>
+<a className={gold} href={prefix+"/compare"}>{zh?"交易方式比較":"Compare trading methods"}</a>
+</nav>
  {!lesson?<div className="grid gap-6 md:grid-cols-2">{lessons.map((l,i)=><a className="glass p-5 rounded-2xl hover:ring-1 hover:ring-[#D4AF37]" key={l.slug} href={root+'/'+l.slug}>{picture(i)}<p className="text-sm mt-4 text-[#F3CF62]">{badge(i)}</p><h2 className="text-xl font-semibold my-3">{l.title}</h2><p>{summaries[lang][i]}</p></a>)}</div>:
  <article className="space-y-8 text-[1.08rem] leading-8">
  <p>{lesson.intro}</p><nav className="glass p-5 rounded-xl"><strong>{zh?'本文目錄':'In this lesson'}</strong>{lesson.sections.map((s,i)=><a className={'block mt-2 '+gold} key={s.h} href={'#s'+(i+1)}>{s.h}</a>)}</nav>

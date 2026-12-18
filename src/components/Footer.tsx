@@ -49,6 +49,9 @@ export default function Footer({zh}: {zh: boolean}) {
           <div>
             <h3 className="text-white font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2 text-sm">
+              <li><Link href={zh?"/zh/tools":"/tools"}>{zh?"風險計算器":"Risk calculators"}</Link></li>
+              <li><Link href={zh?"/zh/research":"/research"}>{zh?"黃金研究室":"Research lab"}</Link></li>
+              <li><Link href={zh?"/zh/compare":"/compare"}>{zh?"交易方式比較":"Compare trading methods"}</Link></li>
               <li><Link href={zh ? '/zh/about' : '/about'}>{zh ? '關於 GoldenBull' : 'About GoldenBull'}</Link></li>
               <li><Link href={zh ? '/zh/performance' : '/performance'}>{zh ? '查閱交易紀錄' : 'Read the trading record'}</Link></li>
               <li>

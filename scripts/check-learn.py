@@ -9,7 +9,7 @@ def get(p):
     return data.decode()
 assert '--live' in sys.argv or Path('out/learn.html').exists(), 'missing academy'
 urls=[x.text for x in ET.fromstring(get('/sitemap.xml')).findall('.//{*}loc')];llms=get('/llms.txt')
-assert len(urls)==len(set(urls))==24
+assert len(urls)==len(set(urls))==30
 with f.ThreadPoolExecutor(4) as pool:
     pages=dict(zip(urls,pool.map(get,[u[len(base):] for u in urls])))
     assert all('<h1' in s for s in pages.values())
@@ -27,4 +27,4 @@ with f.ThreadPoolExecutor(4) as pool:
                 a=next(b for b in blocks if b.get('@type')=='Article');assert a['inLanguage']==lang and a['url']==u
                 assert '<figure' in s and 'href="#s1"' in s and 'id="s1"' in s and a['image'][len(base):] in s
                 imgs.append(a['image'][len(base):])
-    assert len(set(imgs))==12; list(pool.map(get,imgs));print('OK: 24 pages, 2 hubs, 12 articles, 12 exact image matches')
+    assert len(set(imgs))==12; list(pool.map(get,imgs));print('OK: 30 pages, 2 hubs, 12 articles, 12 exact image matches')

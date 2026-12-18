@@ -133,6 +133,6 @@ body {
 
 /* Utility Classes */
 .text-gold { color: var(--gold-primary); }
-.text-silver { color: var	silver-primary); }
+.text-silver { color: var(--silver-primary); }
 .text-success { color: var(--green-success); }
 .text-danger { color: var(--red-danger); }
