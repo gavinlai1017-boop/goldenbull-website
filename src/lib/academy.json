@@ -1,0 +1,528 @@
+{
+  "zh": {
+    "hub": "黃金交易入門",
+    "lessons": [
+      {
+        "title": "金價升了，為甚麼我還在蝕錢？認識 XAUUSD",
+        "intro": "你在找換店用港元買美元，轉身便把美元換回港元。即使街上的匯率牌一個數字也沒變，你拿回來的港元可能已經少了。第一次看黃金交易畫面，那兩個並排的價錢，可以先這樣理解。",
+        "slug": "xauusd-basics",
+        "sections": [
+          {
+            "h": "你買到的是甚麼？",
+            "text": [
+              "XAU 代表黃金，USD 代表美元。XAUUSD 報價 3,000，意思是每金衡盎司黃金值 3,000 美元。金衡盎司是計算貴金屬重量的單位。這個假設報價既不是一克的價錢，也不是你按下「買入」就要付的金額。",
+              "這裏談的是黃金差價合約（CFD）。買金條，你拿到實物；買這種合約，你按開倉和結束交易時的價差結算，沒有金條可以提走。先買後賣叫「做多」，希望賣得較貴；先賣後買叫「做空」，希望買回來時較便宜。猜錯方向便會虧損。"
+            ]
+          },
+          {
+            "h": "跟着一張假設收據算一次",
+            "text": [
+              "假設交易量相當於一金衡盎司。你現在可以用 3,000.40 美元買入，卻只能以 3,000.00 美元賣出。兩個價相差的 0.40 美元，叫做「點差」。[4]",
+              "你按 3,000.40 買入。稍後，畫面上的可賣價從 3,000.00 升至 3,000.20。金價確實升了，但你若立即賣出，收回的仍比付出的少 0.20 美元，還未計佣金。要判斷有沒有賺，得把你真正付出的價錢和現在能賣出的價錢相比。[1]"
+            ]
+          },
+          {
+            "h": "研究手記｜金價跌了，第一筆交易反而賺錢",
+            "text": [
+              "翻開我們的黃金模擬成交表，第一筆由 4,376.01 跌至 4,371.85。只看兩個價錢，很容易在旁邊寫「蝕」。但方向欄寫着 Sell：這筆是先賣再買回，每盎司價差反而有利 4.16 美元。第三筆同樣先賣，價格卻由 4,393.85 升到 4,423.98，每盎司不利 30.13 美元。這些是模擬價差，不是實收金額。[A]",
+              "下次看到「黃金升了十美元」，試問自己：我是先買還是先賣？交易量相當於多少盎司？現在能用哪個價錢結束交易？答不出來，單看升跌就算不出自己的盈虧。"
+            ]
+          }
+        ],
+        "img": "/learn/zh-01.png",
+        "minutes": 3,
+        "refs": [
+          1,
+          4
+        ],
+        "notes": [
+          "[A] 黃金短期測試｜Pepperstone Demo，MT5，XAUUSD，15 分鐘圖，測試期 2026-08-27 至 09-29，起始 1,000 美元，固定 0.01 手，模擬槓桿 1:1000，沒有保護性止損。這是已否決的測試設定，不是建議。55 筆源自同一份成交表，並非多次獨立驗證。",
+          "重算：買入用出場價減入場價，先賣則相反。統一按一盎司換算，不代表所有平台 0.01 手都等於一盎司。重排用 Python random.Random(42)，每輪從原序無放回抽取全部 55 筆，按美仙累加，從歷來最高結算值量度跌幅。這是重算，不是重跑 MT5。漏單、帳戶大小和額外成本均屬假設。",
+          "兩組均有部分歷史報價缺失或被棄用，由測試器補生成。以上不代表 GoldenBull 現行訊號、Myfxbook 或任何客戶實盤回報。以下為延伸閱讀；QuantStart 按既有學習筆記整理，並非本次重新下載全文。"
+        ]
+      },
+      {
+        "title": "按下「跟單」之後，誰替我買賣黃金？",
+        "intro": "朋友傳來一句「我買了黃金」。你看到訊息、打開手機、輸入數量，再按買入。自動跟單把其中幾步交給程式，但朋友的收據不會因此變成你的收據。",
+        "slug": "how-copy-trading-works",
+        "sections": [
+          {
+            "h": "一個決定，兩張成交單",
+            "text": [
+              "第一步，提供訊號的帳戶買入黃金。第二步，跟單系統收到交易資料，按事先設定計算你的數量。第三步，你的經紀商處理指令。直到你的帳戶出現成交紀錄，你才知道有沒有買到、買了多少、付了甚麼價錢。不同服務的計算及同步規則可以不同。[3][8]",
+              "「開倉」即開始承受價格升跌；「平倉」即結束這筆交易。跟單時，兩個動作都要核對。只收到開倉通知，不能證明稍後一定會順利平倉。"
+            ]
+          },
+          {
+            "h": "為甚麼小帳戶連第一筆也未必跟到？",
+            "text": [
+              "假設一個教學平台只按帳戶資金比例複製。來源帳戶有 10,000 美元，買入 0.05 手。「手」是平台表示合約數量的單位。你的帳戶有 1,000 美元，按十分之一計算，應買 0.005 手。",
+              "問題來了：假設經紀商最少只接受 0.01 手，就像你需要半盒雞蛋，店舖只賣整盒。系統若略過這筆，你沒有持倉；若向上調到 0.01 手，數量便是原定的兩倍。這是兩種假設處理方式，不能當成任何特定平台的規則。"
+            ]
+          },
+          {
+            "h": "研究手記｜如果漏掉的是第三筆？",
+            "text": [
+              "我們把 MT5 模擬成交表頭三筆逐一對照。按每盎司計，首兩筆價差有利 4.16 和 7.37 美元，第三筆不利 30.13 美元。三筆合計虧 18.60 美元；假如剛好漏掉第三筆，紀錄便只剩兩筆盈利。漏掉盈利交易也會令結果變差。[A]",
+              "這是從同一份紀錄刪去一筆的假設比較，沒有觀察到真實跟單漏單。它提醒我們：比較兩個帳戶之前，先數數雙方究竟做了哪幾筆。"
+            ]
+          },
+          {
+            "h": "先在模擬帳戶找出停止鍵",
+            "text": [
+              "有持倉時，讀清楚「暫停」是停止新交易，還是連舊交易也會平掉。操作後查看未平倉清單和仍等候成交的指令。只要舊倉仍在，金價變動仍會影響你。"
+            ]
+          }
+        ],
+        "img": "/learn/zh-02.png",
+        "minutes": 3,
+        "refs": [
+          3,
+          8
+        ],
+        "notes": [
+          "[A] 黃金短期測試｜Pepperstone Demo，MT5，XAUUSD，15 分鐘圖，測試期 2026-08-27 至 09-29，起始 1,000 美元，固定 0.01 手，模擬槓桿 1:1000，沒有保護性止損。這是已否決的測試設定，不是建議。55 筆源自同一份成交表，並非多次獨立驗證。",
+          "重算：買入用出場價減入場價，先賣則相反。統一按一盎司換算，不代表所有平台 0.01 手都等於一盎司。重排用 Python random.Random(42)，每輪從原序無放回抽取全部 55 筆，按美仙累加，從歷來最高結算值量度跌幅。這是重算，不是重跑 MT5。漏單、帳戶大小和額外成本均屬假設。",
+          "兩組均有部分歷史報價缺失或被棄用，由測試器補生成。以上不代表 GoldenBull 現行訊號、Myfxbook 或任何客戶實盤回報。以下為延伸閱讀；QuantStart 按既有學習筆記整理，並非本次重新下載全文。"
+        ]
+      },
+      {
+        "title": "自己用黃金 EA，還是跟別人的單？先看誰在做決定",
+        "intro": "想像你在家煮飯。一種做法是把食譜輸入煮食機，讓它按規則調校火力；另一種做法是跟着另一間廚房的指令，對方轉小火，你的爐也轉小火。兩者都可以自動運作，但出問題時，要查的地方不同。",
+        "slug": "gold-ea-vs-copy-trading",
+        "sections": [
+          {
+            "h": "EA 和跟單其實可以同時存在",
+            "text": [
+              "EA 是 Expert Advisor 的簡稱，指在 MetaTrader 這類交易平台上運行的程式。你可以把規則寫成：「每小時結束時才檢查價格，條件符合便發出買入指令。」程式會照規則做，無須懂得預測明天的金價。",
+              "自己運行 EA，要知道載入哪個版本、每次買多少、程式停止時原有交易怎樣處理。跟單則要弄清楚訊號從哪裏來、複製多少、連線中斷後怎樣同步。提供訊號的人也可以用 EA，因此「EA 還是跟單」不是兩種互相排斥的投資策略。[3][8]"
+            ]
+          },
+          {
+            "h": "研究手記｜讓程式多看一點歷史，結果會更好嗎？",
+            "text": [
+              "我們用 MetaTrader 5（MT5）做過一次對照。所謂「回測」，就是把舊市況重新播放，看看當時若照規則買賣，模擬帳戶會怎樣。研究問題很簡單：把程式可以往回查閱的每小時價格紀錄上限，由 8,000 筆調高至 20,000 筆，結果會改善嗎？[B]",
+              "同一段歷史，原設定做了 215 筆，模擬淨利 1,106.12 美元；調高上限後做了 211 筆，模擬淨利 977.45 美元。新版少賺 128.67 美元。從帳戶高位往下跌的最大百分比也由 22.55% 增至 25.20%。所以這一次，我們沒有用新版取代原設定。[B]",
+              "還有一個容易忽略的細節：上限好比書架容量。書架放得下兩萬本書，不代表開門那天已有兩萬本。新版啟動時只有 2,499 筆已完成的小時紀錄可用。[B]"
+            ]
+          },
+          {
+            "h": "一張漂亮的回測圖還欠甚麼？",
+            "text": [
+              "研究人員已經看過這段歷史，反覆按它改規則，就像反覆做同一份試卷。要判斷程式能否應付新情況，還要先鎖定設定，再用沒參與改良的時段測試。[6] 這次只比較一項設定，沒有拿 EA 和真實跟單戶比賽，不能據此說哪種方式比較賺錢。"
+            ]
+          }
+        ],
+        "img": "/learn/zh-03.png",
+        "minutes": 3,
+        "refs": [
+          3,
+          6,
+          8
+        ],
+        "notes": [
+          "[B] 獨立的每小時圖對照｜Pepperstone Demo，MT5，XAUUSD，2023-01-01 至 2026-09-30，起始 1,000 美元，模擬槓桿 1:1000。同一時段比較，並非逐年重設或新時段驗證。數字來自原生測試核對報告。",
+          "兩組均有部分歷史報價缺失或被棄用，由測試器補生成。以上不代表 GoldenBull 現行訊號、Myfxbook 或任何客戶實盤回報。以下為延伸閱讀；QuantStart 按既有學習筆記整理，並非本次重新下載全文。"
+        ]
+      },
+      {
+        "title": "黃金跟單需要多少本金？先算一筆自己負擔得起的損失",
+        "intro": "「戶口有 500 美元，夠不夠？」這句話其實有三個意思：夠不夠開戶？夠不夠買最小的一筆？做錯之後，剩下的錢還夠不夠應付生活？平台能回答前兩條，最後一條要由自己回答。",
+        "slug": "starting-capital",
+        "sections": [
+          {
+            "h": "按金不是賠償上限",
+            "text": [
+              "假設一份黃金合約相當於一盎司，金價 3,000 美元。若平台按合約價值的二十分之一收取保證金，你要預留 150 美元，就能承擔 3,000 美元黃金的價格變動。這種用較少資金承擔較大買賣金額的安排，叫「槓桿」。[2]",
+              "150 美元只是這個例子裏的開倉要求。你若買入後金價每盎司下跌 10 美元，這一盎司就虧 10 美元，未計其他費用。倉位不變，調低按金要求也不會令這筆損失縮小。帳戶可用資金不足，經紀商還可能強制結束交易。[1][2]"
+            ]
+          },
+          {
+            "h": "研究手記｜同一筆虧損，放進兩個錢包",
+            "text": [
+              "我們在 55 筆模擬交易中找到最不利的一筆平倉價差：每盎司 30.13 美元。[A] 假設兩個美元帳戶各自持有相當於一盎司的合約，也都能持倉至同一刻，先不計其他費用：",
+              "• 500 美元帳戶：虧 30.13 美元，相當於本金約 6.03%。",
+              "• 2,000 美元帳戶：同樣虧 30.13 美元，相當於本金約 1.51%。",
+              "這是固定交易量的換算，不是兩個帳戶的實測。如果本金增加時跟單系統也按比例加大數量，較大帳戶便未必有這個優勢。樣本中最差的一筆，也不是未來最壞的情況。"
+            ]
+          },
+          {
+            "h": "把問題倒過來問",
+            "text": [
+              "假設你已扣除生活費、應急錢和不能失去的儲蓄，餘下願意為一次錯判承受的損失是 10 美元。若最小倉位在上述情境已會蝕 30.13 美元，那筆交易就超出你訂的預算。你可以選擇不做，毋須為了達到開戶門檻而加錢。",
+              "實際檢查時，先找出合約規格、最低手數、同時會有多少筆交易，再問遇上急跌時能否按預期價格離場。若連最小一筆的風險也說不清楚，就先用模擬帳戶算一次。"
+            ]
+          }
+        ],
+        "img": "/learn/zh-04.png",
+        "minutes": 3,
+        "refs": [
+          1,
+          2
+        ],
+        "notes": [
+          "[A] 黃金短期測試｜Pepperstone Demo，MT5，XAUUSD，15 分鐘圖，測試期 2026-08-27 至 09-29，起始 1,000 美元，固定 0.01 手，模擬槓桿 1:1000，沒有保護性止損。這是已否決的測試設定，不是建議。55 筆源自同一份成交表，並非多次獨立驗證。",
+          "重算：買入用出場價減入場價，先賣則相反。統一按一盎司換算，不代表所有平台 0.01 手都等於一盎司。重排用 Python random.Random(42)，每輪從原序無放回抽取全部 55 筆，按美仙累加，從歷來最高結算值量度跌幅。這是重算，不是重跑 MT5。漏單、帳戶大小和額外成本均屬假設。",
+          "兩組均有部分歷史報價缺失或被棄用，由測試器補生成。以上不代表 GoldenBull 現行訊號、Myfxbook 或任何客戶實盤回報。以下為延伸閱讀；QuantStart 按既有學習筆記整理，並非本次重新下載全文。"
+        ]
+      },
+      {
+        "title": "戶口最後只蝕了 7%，為甚麼報告寫回撤超過 14%？",
+        "intro": "假設你從 1,000 美元開始，中途一度升至 1,200，後來跌回 1,000。朋友問你賺了多少，你說「打和」。朋友再問「由最高位跌了多少」，答案卻是 200 美元。兩個答案都對，因為起點不同。",
+        "slug": "drawdown",
+        "sections": [
+          {
+            "h": "回撤從走過的高位起計",
+            "text": [
+              "把 200 除以高位 1,200，便是約 16.67% 回撤。每次帳戶創新高，就從新高位重新量度。整段紀錄中，由先前高位到其後低位最大的百分比跌幅，便是這裏說的最大相對回撤。[7]",
+              "如果 1,000 跌至 800，跌幅是 20%。要從 800 回到 1,000，卻要賺 25%，因為現在只有 800 作起點。這也解釋了為何回本有時比想像中慢。"
+            ]
+          },
+          {
+            "h": "同一份 MT5 報告，三個不同答案",
+            "text": [
+              "我們的一次黃金回測由 1,000 美元開始，最後剩 926.27 美元。起點到終點虧約 7.37%。但報告還列出兩個更大的數字：[A]",
+              "• 餘額最大相對回撤 11.46%。餘額主要反映已結束的交易和已入帳款項。",
+              "• 淨值最大相對回撤 14.25%。淨值還計入未平倉的盈虧。即使你沒有按下賣出鍵，帳戶當下的價值也可以下降。",
+              "這兩個最大跌幅未必發生在同一刻，不能把它們直接相減，當成某筆未平倉虧損。"
+            ]
+          },
+          {
+            "h": "原創實驗｜把 55 張收據洗牌 10,000 次",
+            "text": [
+              "我們保留每筆交易的盈虧大小，只改先後次序。為了單獨觀察次序，每次由 1,000 美元出發，按一盎司換算每筆價差，只在平倉時計算，不另扣費用。每次最後都蝕 69.64 美元。[A][5]",
+              "把 10,000 次最大回撤由小排到大，第 500 個約為 8.30%，排在中間的第 5,000 個約為 11.51%，第 9,500 個約為 15.63%。同樣的收據，幾筆虧損若接連出現，中途就可能特別難捱。",
+              "洗牌會打亂真實市場中連續升跌的關係，也沒有記錄持倉途中最差的一刻。這些數字不是未來虧損機率，不能取代 MT5 的淨值回撤。下次有人告訴你「最大回撤只有一成」，先問：用餘額還是淨值？由哪天量到哪天？跌了多久才回到前高？"
+            ]
+          }
+        ],
+        "img": "/learn/zh-05.png",
+        "minutes": 3,
+        "refs": [
+          5,
+          7
+        ],
+        "notes": [
+          "[A] 黃金短期測試｜Pepperstone Demo，MT5，XAUUSD，15 分鐘圖，測試期 2026-08-27 至 09-29，起始 1,000 美元，固定 0.01 手，模擬槓桿 1:1000，沒有保護性止損。這是已否決的測試設定，不是建議。55 筆源自同一份成交表，並非多次獨立驗證。",
+          "重算：買入用出場價減入場價，先賣則相反。統一按一盎司換算，不代表所有平台 0.01 手都等於一盎司。重排用 Python random.Random(42)，每輪從原序無放回抽取全部 55 筆，按美仙累加，從歷來最高結算值量度跌幅。這是重算，不是重跑 MT5。漏單、帳戶大小和額外成本均屬假設。",
+          "兩組均有部分歷史報價缺失或被棄用，由測試器補生成。以上不代表 GoldenBull 現行訊號、Myfxbook 或任何客戶實盤回報。以下為延伸閱讀；QuantStart 按既有學習筆記整理，並非本次重新下載全文。"
+        ]
+      },
+      {
+        "title": "同一個黃金訊號，為甚麼他賺我蝕？",
+        "intro": "兩個人搭同一班車，卻在不同車站上落。知道車往哪裏走，仍算不出每個人的車費。核對跟單也一樣，先看兩張成交單上的入場價、出場價和數量，再看費用。",
+        "slug": "why-results-differ",
+        "sections": [
+          {
+            "h": "把同一筆買入拆開看",
+            "text": [
+              "假設來源帳戶在 3,000.00 買入，在 3,000.40 賣出。你收到訊號時，可買價已到 3,000.50，後來也在 3,000.40 賣出。以一盎司計，對方賺 0.40 美元，你卻蝕 0.10 美元，還沒另扣佣金。",
+              "訊號傳送需要時間，這叫延遲。你預期的成交價和真正成交價之間的差異叫滑價，可能有利也可能不利。同一刻買入和賣出報價之間的距離才叫點差。若已按實際買賣成交價計算，便不要再把已反映在價錢裏的點差扣一次。[3][4][8]"
+            ]
+          },
+          {
+            "h": "研究手記｜55 筆裏有 30 筆方向正確，為何仍虧損？",
+            "text": [
+              "我們逐筆重算一份黃金回測，先不理另外列帳的費用，只按買賣方向和成交價差，以一盎司換算：[A]",
+              "• 30 筆有利，合共賺 229.04 美元，平均每筆約賺 7.63 美元。",
+              "• 25 筆不利，合共蝕 298.68 美元，平均每筆約蝕 11.95 美元。",
+              "有利的次數較多，但每次失手平均蝕得較多，合計仍蝕 69.64 美元。MT5 原報告淨虧 73.73 美元。兩者差 4.09 美元，單憑這張價格表無法認定全是佣金或滑價。"
+            ]
+          },
+          {
+            "h": "再試一次：每筆只差五十美仙",
+            "text": [
+              "假設每筆從買入到賣出，跟單者合共多付 0.50 美元，交易量和筆數完全不變。55 筆便多付 27.50 美元，價差虧損由 69.64 擴大到 97.14 美元。最值得留意的是：有利交易仍有 30 筆，因為最小的有利價差也有 0.74 美元。[A]",
+              "這不是實測跟單費用，而是刻意只改一項假設。下次看到兩張勝率一樣的截圖，請索取相同日期的逐筆紀錄，先查有沒有漏單，再比數量和成交價，最後查佣金、持倉過夜的費用及其他服務費。勝率沒變，不代表你袋裏剩下的錢也沒變。"
+            ]
+          }
+        ],
+        "img": "/learn/zh-06.png",
+        "minutes": 3,
+        "refs": [
+          3,
+          4,
+          8
+        ],
+        "notes": [
+          "[A] 黃金短期測試｜Pepperstone Demo，MT5，XAUUSD，15 分鐘圖，測試期 2026-08-27 至 09-29，起始 1,000 美元，固定 0.01 手，模擬槓桿 1:1000，沒有保護性止損。這是已否決的測試設定，不是建議。55 筆源自同一份成交表，並非多次獨立驗證。",
+          "重算：買入用出場價減入場價，先賣則相反。統一按一盎司換算，不代表所有平台 0.01 手都等於一盎司。重排用 Python random.Random(42)，每輪從原序無放回抽取全部 55 筆，按美仙累加，從歷來最高結算值量度跌幅。這是重算，不是重跑 MT5。漏單、帳戶大小和額外成本均屬假設。",
+          "兩組均有部分歷史報價缺失或被棄用，由測試器補生成。以上不代表 GoldenBull 現行訊號、Myfxbook 或任何客戶實盤回報。以下為延伸閱讀；QuantStart 按既有學習筆記整理，並非本次重新下載全文。"
+        ]
+      }
+    ],
+    "urls": [
+      "https://www.mql5.com/en/docs/trading/ordercalcprofit",
+      "https://www.mql5.com/en/docs/trading/ordercalcmargin",
+      "https://www.metatrader5.com/en/terminal/help/signals/signal_subscriber",
+      "https://www.mql5.com/en/articles/9804",
+      "https://www.mql5.com/en/articles/23980",
+      "https://www.quantstart.com/articles/Successful-Backtesting-of-Algorithmic-Trading-Strategies-Part-I",
+      "https://www.quantstart.com/articles/Successful-Backtesting-of-Algorithmic-Trading-Strategies-Part-II",
+      "https://www.quantstart.com/articles/Event-Driven-Backtesting-with-Python-Part-VI"
+    ]
+  },
+  "en": {
+    "hub": "Gold trading for beginners",
+    "lessons": [
+      {
+        "title": "Gold went up. Why am I still losing money?",
+        "intro": "Buy dollars at a currency counter, then sell them straight back. Even if the board never changes, you may get less than you started with. That familiar experience explains the two prices on a gold trading screen.",
+        "slug": "xauusd-basics",
+        "sections": [
+          {
+            "h": "What does XAUUSD buy you?",
+            "text": [
+              "XAU stands for gold and USD for US dollars. A hypothetical quote of 3,000 means $3,000 for one troy ounce, a unit of weight used for precious metals. It is neither the price per gram nor necessarily the amount you pay to open a trade.",
+              "Here we mean a gold contract for difference, or CFD. Unlike a gold bar, it gives you no metal to take home. You settle a change in price. Buy first and you want to sell higher. Sell first, called going short, and you want to buy back lower. Both can lose money."
+            ]
+          },
+          {
+            "h": "Read the receipt",
+            "text": [
+              "Suppose your contract tracks one ounce. You can buy at $3,000.40 but sell at only $3,000.00. The $0.40 gap is the spread.[4]",
+              "You buy at $3,000.40. A minute later the price you can sell at rises to $3,000.20. The screen is right: that price rose. But selling would still leave you $0.20 short before commission. Compare what you paid with what you can get back now.[1]"
+            ]
+          },
+          {
+            "h": "From our test: the first trade made money as gold fell",
+            "text": [
+              "Our first simulated trade opened at 4,376.01 and closed at 4,371.85. The clue is the word Sell. Selling first and buying back cheaper gave a favourable move of $4.16 per ounce. Trade three also started with a sale, but the price rose from 4,393.85 to 4,423.98, an adverse move of $30.13 per ounce. These are price differences, not cash payouts.[A]",
+              "Next time you hear that gold rose ten dollars, ask: did I buy or sell first? How many ounces does my trade represent? At what price could I close it now?"
+            ]
+          }
+        ],
+        "img": "/learn/en-01.png",
+        "minutes": 2,
+        "refs": [
+          1,
+          4
+        ],
+        "notes": [
+          "[A] Short test: Pepperstone Demo, MT5, XAUUSD, 15-minute chart, 27 Aug–29 Sep 2026. Initial $1,000, fixed 0.01 lots, simulated 1:1000 leverage, no protective stop. Rejected research configuration, not a recommendation. The same 55 trades are reused, not independent validations.",
+          "For buys subtract entry from exit, reversing for sells. Scale to one ounce; actual lot specifications vary. Python random.Random(42) sampled all 55 rows without replacement from the original order on each pass. Accumulate cents and measure from the running peak at closes. This is a reanalysis, not a new MT5 run. Missed orders, account sizes and extra charges are hypothetical.",
+          "Both tests used some generated prices where historical quotes were missing or discarded. Neither represents current GoldenBull signals, Myfxbook performance or client returns. QuantStart references were consulted via saved study notes rather than fresh downloads."
+        ]
+      },
+      {
+        "title": "What happens when I switch on gold copy trading?",
+        "intro": "A friend texts, “I bought gold.” You read the message, open an app, choose a quantity and tap Buy. Copy trading automates several of those steps. It still leaves two separate receipts.",
+        "slug": "how-copy-trading-works",
+        "sections": [
+          {
+            "h": "One decision, two orders",
+            "text": [
+              "A signal provider trades. The copying service receives the information and works out a quantity under your settings. Your broker then handles your order. Only a completed transaction tells you how much you got and at what price. Services differ in how they size and synchronise trades.[3][8]",
+              "Opening a position starts your exposure to price changes. Closing it ends that exposure. Check both actions. An opening notification cannot promise that an exit will go through later."
+            ]
+          },
+          {
+            "h": "Why a smaller account might miss the very first trade",
+            "text": [
+              "Imagine a service that scales only by account size. A $10,000 source account buys 0.05 lots. A lot is a unit of contract size. Your $1,000 account would copy one tenth, or 0.005 lots.",
+              "Suppose the broker accepts no less than 0.01 lots. Like a shop that sells eggs only by the carton, it cannot supply the exact quantity. Skipping means no trade. Rounding up would double the intended size. These are hypothetical rules, not a claim about a particular service."
+            ]
+          },
+          {
+            "h": "What if you missed trade three?",
+            "text": [
+              "Our first two simulated trades gained $4.16 and $7.37 per ounce. The third lost $30.13. Together they lost $18.60. Leave out the third and you see only two winners. Missing a winner could hurt instead.[A]",
+              "We removed a row on paper. We did not observe a missed copy in a real account. Before comparing returns, check whether the accounts actually traded the same orders."
+            ]
+          },
+          {
+            "h": "Practise stopping on a demo account",
+            "text": [
+              "Read what Pause does while a trade is open. Does it block new orders or close old positions too? Afterwards check open positions and orders still waiting to execute. A position that remains open can still lose money."
+            ]
+          }
+        ],
+        "img": "/learn/en-02.png",
+        "minutes": 2,
+        "refs": [
+          3,
+          8
+        ],
+        "notes": [
+          "[A] Short test: Pepperstone Demo, MT5, XAUUSD, 15-minute chart, 27 Aug–29 Sep 2026. Initial $1,000, fixed 0.01 lots, simulated 1:1000 leverage, no protective stop. Rejected research configuration, not a recommendation. The same 55 trades are reused, not independent validations.",
+          "For buys subtract entry from exit, reversing for sells. Scale to one ounce; actual lot specifications vary. Python random.Random(42) sampled all 55 rows without replacement from the original order on each pass. Accumulate cents and measure from the running peak at closes. This is a reanalysis, not a new MT5 run. Missed orders, account sizes and extra charges are hypothetical.",
+          "Both tests used some generated prices where historical quotes were missing or discarded. Neither represents current GoldenBull signals, Myfxbook performance or client returns. QuantStart references were consulted via saved study notes rather than fresh downloads."
+        ]
+      },
+      {
+        "title": "Run a gold EA or copy trades? Start with who decides",
+        "intro": "Imagine programming a cooker with a recipe, or having it follow instructions from another kitchen. Both can run automatically. When dinner burns, you need to know where to look.",
+        "slug": "gold-ea-vs-copy-trading",
+        "sections": [
+          {
+            "h": "A program and a copying service can work together",
+            "text": [
+              "An Expert Advisor, or EA, is a program that can run trading rules on platforms such as MetaTrader. A rule might say, “Check the price at the end of each hour and send a buy order if the condition is met.” That requires no ability to predict tomorrow.",
+              "Running the EA means checking its version, order size and what happens if it stops. Copying means checking the source, sizing and how positions are matched after a disconnection. The source trader may be running an EA. One describes how a decision is made; the other describes how it reaches you.[3][8]"
+            ]
+          },
+          {
+            "h": "Our test: does looking further back help?",
+            "text": [
+              "A backtest replays past markets to see how rules would have performed in a simulation. In MetaTrader 5 (MT5), we raised a program’s limit on how many hourly price records it could look back through, from 8,000 to 20,000.[B]",
+              "Over the same period, the original setting produced 215 trades and $1,106.12 in simulated net profit. The higher limit produced 211 trades and $977.45. That was $128.67 less. The largest percentage fall from a previous account high, including open trades, rose from 22.55% to 25.20%. We kept the original research setting.[B]",
+              "A limit is like shelf space. Room for 20,000 books does not mean they are on the shelf. Only 2,499 completed hourly records were available when the revised model started.[B]"
+            ]
+          },
+          {
+            "h": "What the chart cannot prove",
+            "text": [
+              "Tuning rules repeatedly on familiar history is like practising the same exam. Freeze the rules and try a period that played no part in choosing them.[6] This comparison tested one setting. It never compared an EA with a live subscriber and cannot tell you which earns more."
+            ]
+          }
+        ],
+        "img": "/learn/en-03.png",
+        "minutes": 2,
+        "refs": [
+          3,
+          6,
+          8
+        ],
+        "notes": [
+          "[B] Separate hourly comparison: Pepperstone Demo, MT5, XAUUSD, 1 Jan 2023–30 Sep 2026. Initial $1,000, simulated leverage 1:1000. Same-window native test audit, no yearly resets or independent unseen period.",
+          "Both tests used some generated prices where historical quotes were missing or discarded. Neither represents current GoldenBull signals, Myfxbook performance or client returns. QuantStart references were consulted via saved study notes rather than fresh downloads."
+        ]
+      },
+      {
+        "title": "How much money do I need to copy gold trades?",
+        "intro": "“Is $500 enough?” could mean enough to open an account, enough to place the smallest trade, or enough to absorb a loss without missing a bill. A platform can help answer the first two. Only you know the third.",
+        "slug": "starting-capital",
+        "sections": [
+          {
+            "h": "A deposit is not a loss limit",
+            "text": [
+              "Imagine a contract tracking one ounce at $3,000. If the broker requires one twentieth of the value as collateral, it sets aside $150. That collateral is called margin. Controlling a larger amount with less cash is called leverage.[2]",
+              "If you bought and gold fell $10 per ounce, the one-ounce position would lose $10 before other costs. Requiring less collateral would not shrink that loss. If your remaining funds fall too low, the broker may close positions for you.[1][2]"
+            ]
+          },
+          {
+            "h": "Put one loss into two wallets",
+            "text": [
+              "The worst closing price move against a trade in our 55-trade sample was $30.13 per ounce.[A] Suppose two accounts each held one ounce through the same move, with no separate fees.",
+              "• A $500 account loses $30.13, about 6.03% of its starting cash.",
+              "• A $2,000 account loses the same $30.13, about 1.51%.",
+              "This is arithmetic at a fixed size, not two account tests. If the copying service scales the trade up with your funds, the percentage advantage may disappear. The worst trade in a small sample sets no limit on future losses."
+            ]
+          },
+          {
+            "h": "Turn the question around",
+            "text": [
+              "Suppose essentials and emergency savings are set aside and your chosen loss budget for one mistake is $10. If the smallest trade could lose $30.13 in that scenario, it exceeds your budget. You can pass rather than put in more money.",
+              "Look up the contract size and minimum quantity. Check how many trades can be open together and what happens if prices jump past your intended exit. If the smallest trade is still a mystery, work through it in a demo account first."
+            ]
+          }
+        ],
+        "img": "/learn/en-04.png",
+        "minutes": 2,
+        "refs": [
+          1,
+          2
+        ],
+        "notes": [
+          "[A] Short test: Pepperstone Demo, MT5, XAUUSD, 15-minute chart, 27 Aug–29 Sep 2026. Initial $1,000, fixed 0.01 lots, simulated 1:1000 leverage, no protective stop. Rejected research configuration, not a recommendation. The same 55 trades are reused, not independent validations.",
+          "For buys subtract entry from exit, reversing for sells. Scale to one ounce; actual lot specifications vary. Python random.Random(42) sampled all 55 rows without replacement from the original order on each pass. Accumulate cents and measure from the running peak at closes. This is a reanalysis, not a new MT5 run. Missed orders, account sizes and extra charges are hypothetical.",
+          "Both tests used some generated prices where historical quotes were missing or discarded. Neither represents current GoldenBull signals, Myfxbook performance or client returns. QuantStart references were consulted via saved study notes rather than fresh downloads."
+        ]
+      },
+      {
+        "title": "How can a 7% loss come with a drawdown above 14%?",
+        "intro": "Start at $1,000, climb to $1,200 and fall back to $1,000. Did you lose money overall? No. Did you lose $200 from your best point? Yes. The starting point changed.",
+        "slug": "drawdown",
+        "sections": [
+          {
+            "h": "Measure from a high you actually reached",
+            "text": [
+              "Divide $200 by the $1,200 peak and the drawdown is about 16.67%. Each new high resets the reference point. The largest percentage drop from a previous high to a later low is the maximum relative drawdown used here.[7]",
+              "Falling from $1,000 to $800 costs 20%. Getting back takes 25%, because you now have only $800 to work with."
+            ]
+          },
+          {
+            "h": "Three answers in one MT5 report",
+            "text": [
+              "Our gold simulation began at $1,000 and finished at $926.27, down about 7.37%. The report also showed two larger figures.[A]",
+              "• Maximum relative balance drawdown: 11.46%. Balance mainly reflects closed trades and cash entries already booked.",
+              "• Maximum relative equity drawdown: 14.25%. Equity includes gains and losses on open trades. Your account can lose value before you press Close.",
+              "The two worst declines need not coincide. Subtracting them does not reveal a particular open loss."
+            ]
+          },
+          {
+            "h": "Our experiment: shuffle 55 receipts 10,000 times",
+            "text": [
+              "We kept each price result and changed only its place in line. Each run started with $1,000, assumed one ounce, counted only closed trades and added no separate fees. Every run lost exactly $69.64.[A][5]",
+              "We sorted the 10,000 maximum drawdowns from smallest to largest. Number 500 was about 8.30%, number 5,000 was 11.51% and number 9,500 was 15.63%. The same losses can feel very different when they arrive together.",
+              "Shuffling breaks real market streaks and ignores what happened while positions were open. These numbers are not probabilities of future losses or substitutes for MT5 equity drawdown. When someone quotes a 10% drawdown, ask: balance or equity? Which dates? How long did it take to recover?"
+            ]
+          }
+        ],
+        "img": "/learn/en-05.png",
+        "minutes": 2,
+        "refs": [
+          5,
+          7
+        ],
+        "notes": [
+          "[A] Short test: Pepperstone Demo, MT5, XAUUSD, 15-minute chart, 27 Aug–29 Sep 2026. Initial $1,000, fixed 0.01 lots, simulated 1:1000 leverage, no protective stop. Rejected research configuration, not a recommendation. The same 55 trades are reused, not independent validations.",
+          "For buys subtract entry from exit, reversing for sells. Scale to one ounce; actual lot specifications vary. Python random.Random(42) sampled all 55 rows without replacement from the original order on each pass. Accumulate cents and measure from the running peak at closes. This is a reanalysis, not a new MT5 run. Missed orders, account sizes and extra charges are hypothetical.",
+          "Both tests used some generated prices where historical quotes were missing or discarded. Neither represents current GoldenBull signals, Myfxbook performance or client returns. QuantStart references were consulted via saved study notes rather than fresh downloads."
+        ]
+      },
+      {
+        "title": "Same gold signal. Why did they profit while I lost?",
+        "intro": "Two people ride the same bus but get on and off at different stops. Knowing which way the bus went does not tell you each fare. For copied trades, compare entry, exit and quantity before looking at fees.",
+        "slug": "why-results-differ",
+        "sections": [
+          {
+            "h": "Follow one purchase",
+            "text": [
+              "Suppose the source buys at $3,000.00 and sells at $3,000.40. By the time you receive the signal you buy at $3,000.50. You also sell at $3,000.40. On one ounce they make $0.40 and you lose $0.10 before commission.",
+              "Delay is time spent waiting. Slippage is the difference between an expected price and the actual one, better or worse. Spread is the gap between the buy and sell quotes at the same moment. When working from actual fills, do not deduct an embedded spread twice.[3][4][8]"
+            ]
+          },
+          {
+            "h": "How did 30 favourable trades out of 55 still lose money?",
+            "text": [
+              "We checked the direction and entry and exit prices on every trade in a gold simulation. We used one ounce and left separately booked charges aside.[A]",
+              "• 30 favourable trades gained $229.04 in all, about $7.63 each.",
+              "• 25 adverse trades lost $298.68 in all, about $11.95 each.",
+              "The larger average loss more than offset the extra winners. The price movements lost $69.64. MT5 reported a net loss of $73.73. The price file alone cannot tell us how much of the $4.09 gap was commission, slippage or anything else."
+            ]
+          },
+          {
+            "h": "Now change just fifty cents",
+            "text": [
+              "Suppose copying costs an extra $0.50 per completed trade, with the same sizes and trade count. That adds $27.50 across 55 trades. The loss grows to $97.14. The favourable count stays at 30 because even the smallest favourable move was $0.74.[A]",
+              "That is a stress test, not an observed copying fee. If two screenshots show the same win rate, line up the trades over identical dates. Look for missing orders, compare quantities and prices, then check commission, overnight financing and service fees. Counting winners alone misses how much money is left."
+            ]
+          }
+        ],
+        "img": "/learn/en-06.png",
+        "minutes": 2,
+        "refs": [
+          3,
+          4,
+          8
+        ],
+        "notes": [
+          "[A] Short test: Pepperstone Demo, MT5, XAUUSD, 15-minute chart, 27 Aug–29 Sep 2026. Initial $1,000, fixed 0.01 lots, simulated 1:1000 leverage, no protective stop. Rejected research configuration, not a recommendation. The same 55 trades are reused, not independent validations.",
+          "For buys subtract entry from exit, reversing for sells. Scale to one ounce; actual lot specifications vary. Python random.Random(42) sampled all 55 rows without replacement from the original order on each pass. Accumulate cents and measure from the running peak at closes. This is a reanalysis, not a new MT5 run. Missed orders, account sizes and extra charges are hypothetical.",
+          "Both tests used some generated prices where historical quotes were missing or discarded. Neither represents current GoldenBull signals, Myfxbook performance or client returns. QuantStart references were consulted via saved study notes rather than fresh downloads."
+        ]
+      }
+    ],
+    "urls": [
+      "https://www.mql5.com/en/docs/trading/ordercalcprofit",
+      "https://www.mql5.com/en/docs/trading/ordercalcmargin",
+      "https://www.metatrader5.com/en/terminal/help/signals/signal_subscriber",
+      "https://www.mql5.com/en/articles/9804",
+      "https://www.mql5.com/en/articles/23980",
+      "https://www.quantstart.com/articles/Successful-Backtesting-of-Algorithmic-Trading-Strategies-Part-I",
+      "https://www.quantstart.com/articles/Successful-Backtesting-of-Algorithmic-Trading-Strategies-Part-II",
+      "https://www.quantstart.com/articles/Event-Driven-Backtesting-with-Python-Part-VI"
+    ]
+  }
+}

@@ -16,6 +16,22 @@
 - [關於 GoldenBull](https://www.goldenbullnet.com/zh/about)
 - [Myfxbook 績效解讀](https://www.goldenbullnet.com/zh/performance)
 
+## Learn / 黃金交易入門
+- [黃金交易入門](https://www.goldenbullnet.com/zh/learn)
+- [金價升了，為甚麼我還在蝕錢？認識 XAUUSD](https://www.goldenbullnet.com/zh/learn/xauusd-basics)
+- [按下「跟單」之後，誰替我買賣黃金？](https://www.goldenbullnet.com/zh/learn/how-copy-trading-works)
+- [自己用黃金 EA，還是跟別人的單？先看誰在做決定](https://www.goldenbullnet.com/zh/learn/gold-ea-vs-copy-trading)
+- [黃金跟單需要多少本金？先算一筆自己負擔得起的損失](https://www.goldenbullnet.com/zh/learn/starting-capital)
+- [戶口最後只蝕了 7%，為甚麼報告寫回撤超過 14%？](https://www.goldenbullnet.com/zh/learn/drawdown)
+- [同一個黃金訊號，為甚麼他賺我蝕？](https://www.goldenbullnet.com/zh/learn/why-results-differ)
+- [Gold trading for beginners](https://www.goldenbullnet.com/learn)
+- [Gold went up. Why am I still losing money?](https://www.goldenbullnet.com/learn/xauusd-basics)
+- [What happens when I switch on gold copy trading?](https://www.goldenbullnet.com/learn/how-copy-trading-works)
+- [Run a gold EA or copy trades? Start with who decides](https://www.goldenbullnet.com/learn/gold-ea-vs-copy-trading)
+- [How much money do I need to copy gold trades?](https://www.goldenbullnet.com/learn/starting-capital)
+- [How can a 7% loss come with a drawdown above 14%?](https://www.goldenbullnet.com/learn/drawdown)
+- [Same gold signal. Why did they profit while I lost?](https://www.goldenbullnet.com/learn/why-results-differ)
+
 ## External source
 - [GoldenBull's linked Myfxbook profile](https://www.myfxbook.com/members/GoldenBull_net/goldenbull-net/11928842): consult the third-party page directly for available account history and its verification status; the website does not reproduce live results.
 

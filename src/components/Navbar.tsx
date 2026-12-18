@@ -22,7 +22,8 @@ export default function Navbar({zh}: {zh: boolean}) {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-8">
+            <Link href={zh ? '/zh/learn' : '/learn'} onClick={() => setIsMenuOpen(false)} className="text-[#D4AF37]">{zh ? '黃金學院' : 'Learn'}</Link>
             <Link href={home + "#performance"} className="text-gray-300 hover:text-[#D4AF37] transition-colors">
               Performance
             </Link>
@@ -45,7 +46,7 @@ export default function Navbar({zh}: {zh: boolean}) {
           {/* Mobile menu button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden text-white p-2"
+            className="lg:hidden text-white p-2"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {isMenuOpen ? (
@@ -59,9 +60,10 @@ export default function Navbar({zh}: {zh: boolean}) {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-white/10">
+          <div className="lg:hidden py-4 border-t border-white/10">
             <div className="flex flex-col space-y-4">
-              <Link href={home + "#performance"} className="text-gray-300 hover:text-[#D4AF37]">
+              <Link href={zh ? '/zh/learn' : '/learn'} onClick={() => setIsMenuOpen(false)} className="text-[#D4AF37]">{zh ? '黃金學院' : 'Learn'}</Link>
+            <Link href={home + "#performance"} className="text-gray-300 hover:text-[#D4AF37]">
                 Performance
               </Link>
               <Link href={home + "#how-it-works"} className="text-gray-300 hover:text-[#D4AF37]">

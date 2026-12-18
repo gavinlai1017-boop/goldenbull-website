@@ -50,4 +50,74 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.goldenbullnet.com/zh/performance"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goldenbullnet.com/performance"/>
   </url>
+  <url><loc>https://www.goldenbullnet.com/zh/learn</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goldenbullnet.com/learn"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.goldenbullnet.com/zh/learn"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goldenbullnet.com/learn"/>
+  </url>
+  <url><loc>https://www.goldenbullnet.com/zh/learn/xauusd-basics</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goldenbullnet.com/learn/xauusd-basics"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.goldenbullnet.com/zh/learn/xauusd-basics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goldenbullnet.com/learn/xauusd-basics"/>
+  </url>
+  <url><loc>https://www.goldenbullnet.com/zh/learn/how-copy-trading-works</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goldenbullnet.com/learn/how-copy-trading-works"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.goldenbullnet.com/zh/learn/how-copy-trading-works"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goldenbullnet.com/learn/how-copy-trading-works"/>
+  </url>
+  <url><loc>https://www.goldenbullnet.com/zh/learn/gold-ea-vs-copy-trading</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goldenbullnet.com/learn/gold-ea-vs-copy-trading"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.goldenbullnet.com/zh/learn/gold-ea-vs-copy-trading"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goldenbullnet.com/learn/gold-ea-vs-copy-trading"/>
+  </url>
+  <url><loc>https://www.goldenbullnet.com/zh/learn/starting-capital</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goldenbullnet.com/learn/starting-capital"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.goldenbullnet.com/zh/learn/starting-capital"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goldenbullnet.com/learn/starting-capital"/>
+  </url>
+  <url><loc>https://www.goldenbullnet.com/zh/learn/drawdown</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goldenbullnet.com/learn/drawdown"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.goldenbullnet.com/zh/learn/drawdown"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goldenbullnet.com/learn/drawdown"/>
+  </url>
+  <url><loc>https://www.goldenbullnet.com/zh/learn/why-results-differ</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goldenbullnet.com/learn/why-results-differ"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.goldenbullnet.com/zh/learn/why-results-differ"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goldenbullnet.com/learn/why-results-differ"/>
+  </url>
+  <url><loc>https://www.goldenbullnet.com/learn</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goldenbullnet.com/learn"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.goldenbullnet.com/zh/learn"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goldenbullnet.com/learn"/>
+  </url>
+  <url><loc>https://www.goldenbullnet.com/learn/xauusd-basics</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goldenbullnet.com/learn/xauusd-basics"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.goldenbullnet.com/zh/learn/xauusd-basics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goldenbullnet.com/learn/xauusd-basics"/>
+  </url>
+  <url><loc>https://www.goldenbullnet.com/learn/how-copy-trading-works</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goldenbullnet.com/learn/how-copy-trading-works"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.goldenbullnet.com/zh/learn/how-copy-trading-works"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goldenbullnet.com/learn/how-copy-trading-works"/>
+  </url>
+  <url><loc>https://www.goldenbullnet.com/learn/gold-ea-vs-copy-trading</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goldenbullnet.com/learn/gold-ea-vs-copy-trading"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.goldenbullnet.com/zh/learn/gold-ea-vs-copy-trading"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goldenbullnet.com/learn/gold-ea-vs-copy-trading"/>
+  </url>
+  <url><loc>https://www.goldenbullnet.com/learn/starting-capital</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goldenbullnet.com/learn/starting-capital"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.goldenbullnet.com/zh/learn/starting-capital"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goldenbullnet.com/learn/starting-capital"/>
+  </url>
+  <url><loc>https://www.goldenbullnet.com/learn/drawdown</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goldenbullnet.com/learn/drawdown"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.goldenbullnet.com/zh/learn/drawdown"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goldenbullnet.com/learn/drawdown"/>
+  </url>
+  <url><loc>https://www.goldenbullnet.com/learn/why-results-differ</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goldenbullnet.com/learn/why-results-differ"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.goldenbullnet.com/zh/learn/why-results-differ"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goldenbullnet.com/learn/why-results-differ"/>
+  </url>
 </urlset>
